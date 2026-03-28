@@ -1,0 +1,561 @@
+* {
+    margin: 0;
+    /* Remove todas as margens externas dos elementos */
+    padding: 0;
+    /* Remove todos os preenchimentos internos dos elementos */
+    box-sizing: border-box;
+    /* Inclui padding e border no cálculo da largura/altura total */
+}
+
+/* ==================== THEME TOGGLE BUTTON ==================== */
+.theme-toggle {
+    position: fixed;
+    top: 50px;
+    right: 50px;
+    background: rgba(255, 255, 255, 0);
+    border: none; /* Remove a borda */
+    border-radius: 50%;
+    width: 0px;
+    height: 0px;    
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem; /* Aumenta o tamanho dos ícones */
+    transition: all 0.3s ease;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.theme-toggle .theme-icon {
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.3), /* Sombra principal para efeito 3D */
+        0 4px 8px rgba(0, 0, 0, 0.2), /* Sombra secundária */
+        0 1px 0 rgba(255, 255, 255, 0.1); /* Destaque superior */
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.theme-toggle:hover .theme-icon {
+    text-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.4), /* Sombra mais intensa no hover */
+        0 6px 12px rgba(0, 0, 0, 0.3),
+        0 2px 0 rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px); /* Efeito de elevação */
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-toggle:active .theme-icon {
+    text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.3), /* Sombra reduzida no active */
+        0 2px 4px rgba(0, 0, 0, 0.2);
+    transform: translateY(0);
+}
+
+/* ==================== LIGHT MODE (DEFAULT) ==================== */
+body.light-mode {
+    background-color: #f5f5f5; /* Fundo claro */
+    color: #333333; /* Texto escuro */
+}
+
+body.light-mode .theme-toggle {
+    background: rgba(0, 0, 0, 0.1);
+    color: #333333;
+}
+
+body.light-mode .theme-toggle .theme-icon {
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.4), /* Sombra mais escura no light mode */
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        0 1px 0 rgba(255, 255, 255, 0.3); /* Destaque mais claro */
+}
+
+body.light-mode .theme-toggle:hover .theme-icon {
+    text-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.5),
+        0 6px 12px rgba(0, 0, 0, 0.4),
+        0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+body.light-mode h1 {
+    background: linear-gradient(90deg, #e50914 0%, #ff6b6b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.light-mode figcaption {
+    color: #494848;
+}
+
+body.light-mode .profile:hover figcaption {
+    color: #1d71ef;
+}
+
+body.light-mode .profile:hover figure {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== DARK MODE ==================== */
+body.dark-mode {
+    background-color: #141414; /* Fundo escuro estilo Netflix */
+    color: #ffffff; /* Texto branco */
+}
+
+body.dark-mode .theme-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+body.dark-mode .theme-toggle .theme-icon {
+    text-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.6), /* Sombra mais intensa no dark mode */
+        0 4px 8px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.1); /* Destaque sutil */
+}
+
+body.dark-mode .theme-toggle:hover .theme-icon {
+    text-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.7),
+        0 6px 12px rgba(0, 0, 0, 0.5),
+        0 2px 0 rgba(255, 255, 255, 0.2);
+}
+
+body.dark-mode h1 {
+    background: linear-gradient(90deg, #e50914 0%, #ff6b6b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+body.dark-mode figcaption {
+    color: #fb8575;
+}
+
+body.dark-mode .profile:hover figcaption {
+    color: #ffffff;
+}
+
+body.dark-mode .profile:hover figure {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ==================== BASE STYLES ==================== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* Define a família de fontes moderna e compatível com várias plataformas */
+    min-height: 100vh;
+    /* Define a altura mínima como 100% da altura da viewport */
+    display: flex;
+    /* Usa flexbox para layout */
+    align-items: center;
+    /* Centraliza verticalmente os itens flex */
+    justify-content: center;
+    /* Centraliza horizontalmente os itens flex */
+}
+
+main {
+    width: 100%;
+    /* Define a largura como 100% do contêiner pai */
+    padding: 40px 20px;
+    /* Adiciona preenchimento interno: 40px cima/baixo, 20px esquerda/direita */
+    text-align: center;
+    /* Centraliza o texto horizontalmente */
+}
+
+h1 {
+    font-size: 2.5rem;
+    /* Define o tamanho da fonte como 2.5 vezes o tamanho base */
+    font-weight: 700;
+    /* Define o peso da fonte como negrito forte */
+    margin-bottom:50px;
+    /* Adiciona margem inferior de 50px */
+    letter-spacing: 2px;
+    /* Aumenta o espaçamento entre letras em 2px */
+    text-transform: uppercase;
+    /* Transforma o texto em maiúsculas */
+    background: linear-gradient(90deg, #e50914 0%, #ff6b6b 100%);
+    /* Aplica um gradiente linear vermelho como fundo */
+    -webkit-background-clip: text;
+    /* Clipa o fundo ao texto (para navegadores WebKit) */
+    -webkit-text-fill-color: transparent;
+    /* Torna o preenchimento do texto transparente (para navegadores WebKit) */
+    background-clip: text;
+    /* Clipa o fundo ao texto */
+}
+
+.profiles {
+    max-width: 1000px;
+    /* Define a largura máxima como 1000px */
+    margin: 200px auto; 
+    /* Centraliza horizontalmente com margem automática */
+}
+
+nav ul {
+    list-style: none;
+    /* Remove os marcadores padrão da lista */
+    display: flex;
+    /* Usa flexbox para layout horizontal */
+    justify-content: center;
+    /* Centraliza os itens horizontalmente */
+    gap: 40px;
+    /* Define o espaçamento entre itens */
+    padding: 10px;
+    /* Adiciona preenchimento interno de 20px */
+    flex-wrap: wrap;
+    /* Permite quebra de linha se necessário */
+}
+
+.profile {
+    cursor: pointer;
+    /* Muda o cursor para pointer ao passar o mouse */
+    transition: all 0.3s ease;
+    /* Adiciona transição suave de 0.3s para todas as propriedades */
+}
+
+.profile:hover {
+    transform: scale(1.05);
+    /* Aumenta o tamanho em 5% ao passar o mouse */
+}
+
+.profile figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: max-content;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.profile:hover figure {
+    box-shadow: 0px 4px 8px rgba(17, 0, 0, 0.3);
+}
+
+.profile img {
+    width: 200px;
+    height: 200px;
+    display: block;
+    object-fit: cover;
+    border-radius: 8%;
+    transition: filter 0.3s ease;
+}
+
+.profile figcaption {
+    margin-top: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+
+.profile:hover img {
+    filter: brightness(1.1);
+    /* Aumenta o brilho da imagem em 10% ao passar o mouse */
+}
+
+figcaption {
+    font-size: 1.2rem;
+    /* Define o tamanho da fonte como 1.2rem */
+    font-weight: 600;
+    /* Define o peso da fonte como semi-negrito */
+    margin: 2px;
+    /* Adiciona margem superior de 50px */
+    color: #8f0505;
+    /* Define a cor do texto como vermelho claro */
+    transition: color 0.3s ease;
+    /* Adiciona transição suave de 0.3s para a cor */
+}
+
+.profile:hover figcaption {
+    color: #3472e6;
+    /* Muda a cor para azul ao passar o mouse no perfil */
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+/* MOBILE - Dispositivos muito pequenos (até 320px) */
+@media (max-width: 320px) {
+    main {
+        padding: 20px 10px;
+        /* Reduz padding em telas muito pequenas */
+    }
+
+    h1 {
+        font-size: 1.2rem;
+        /* Fonte bem reduzida */
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    .profiles {
+        margin: 100px auto 50px;
+    }
+
+    nav ol {
+        grid-template-columns: 1fr;
+        /* Uma coluna em telas muito pequenas */
+        gap: 10px;
+        padding: 5px;
+    }
+
+    .profile figure {
+        padding: 3px;
+    }
+
+    .profile img {
+        width: 100%;
+        /* Imagem preenche o círculo */
+    }
+
+    figcaption {
+        font-size: 0.8rem;
+        margin-top: 8px;
+    }
+}
+
+/* SMARTPHONE - Dispositivos móveis pequenos (321px até 480px) */
+@media (min-width: 321px) and (max-width: 480px) {
+    main {
+        padding: 30px 15px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+        letter-spacing: 1.5px;
+    }
+
+    .profiles {
+        margin: 120px auto;
+    }
+
+    nav ol {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 colunas em smartphones */
+        gap: 15px;
+        padding: 10px;
+    }
+
+    .profile {
+        min-height: 140px;
+        /* Garante área toque adequada */
+    }
+
+    .profile figure {
+        padding: 4px;
+    }
+
+    .profile img {
+        width: 100%;
+    }
+
+    figcaption {
+        font-size: 0.9rem;
+        margin-top: 10px;
+    }
+}
+
+/* TABLET - Dispositivos tablet pequenos (481px até 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    main {
+        padding: 35px 20px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 40px;
+        letter-spacing: 2px;
+    }
+
+    .profiles {
+        max-width: 800px;
+        margin: 150px auto;
+    }
+
+    nav ol {
+        grid-template-columns: repeat(3, 1fr);
+        /* 3 colunas em tablets */
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .profile {
+        min-height: 160px;
+    }
+
+    .profile figure {
+        padding: 5px;
+    }
+
+    .profile img {
+        width: 100%;
+    }
+
+    figcaption {
+        font-size: 0.95rem;
+        margin-top: 12px;
+    }
+}
+
+/* TABLET GRANDE - Dispositivos tablet grandes e landscape (769px até 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    main {
+        padding: 40px 25px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 45px;
+    }
+
+    .profiles {
+        max-width: 900px;
+        margin: 180px auto;
+    }
+
+    nav ol {
+        grid-template-columns: repeat(4, 1fr);
+        /* 4 colunas em tablets grandes */
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .profile {
+        min-height: 180px;
+    }
+
+    .profile img {
+        width: 100%;
+    }
+
+    figcaption {
+        font-size: 1rem;
+    }
+}
+
+/* DESKTOP - Computadores tradicionais (1025px até 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+    main {
+        padding: 40px 30px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+    }
+
+    .profiles {
+        max-width: 1000px;
+        margin: 200px auto;
+    }
+
+    nav ol {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 30px;
+        padding: 20px;
+    }
+
+    .profile {
+        min-height: 200px;
+    }
+
+    .profile img {
+        width: 50%;
+    }
+
+    figcaption {
+        font-size: 1rem;
+    }
+}
+
+/* DESKTOP GRANDE - Monitores grandes (acima de 1440px) */
+@media (min-width: 1441px) {
+    main {
+        padding: 50px 40px;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 60px;
+        letter-spacing: 3px;
+    }
+
+    .profiles {
+        max-width: 1200px;
+        margin: 220px auto;
+    }
+
+    nav ol {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 40px;
+        padding: 30px;
+    }
+
+    .profile {
+        min-height: 220px;
+    }
+
+    .profile img {
+        width: 50%;
+    }
+
+    figcaption {
+        font-size: 1.1rem;
+    }
+}
+
+/* ==================== OTIMIZAÇÕES ADICIONAIS ==================== */
+
+/* Modo landscape em dispositivos móveis */
+@media (max-height: 500px) and (orientation: landscape) {
+    main {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .profiles {
+        margin: 60px auto;
+    }
+
+    nav ol {
+        gap: 15px;
+    }
+}
+
+/* Suporte para dispositivos com toque (touch devices) */
+@media (hover: none) and (pointer: coarse) {
+    .profile {
+        -webkit-tap-highlight-color: transparent;
+        /* Remove destaque do tap */
+    }
+
+    .profile {
+        padding: 8px;
+        /* Aumenta área de toque */
+    }
+
+    .profile:active {
+        transform: scale(0.98);
+        /* Feedback visual ao toque */
+    }
+}
+
+/* Reduz animações se preferir */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
